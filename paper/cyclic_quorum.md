@@ -269,7 +269,7 @@ Two starting rules are used. A **cold start** places the $d$ elements greedily, 
 
 Because the objective is cheap and the whole state is $O(N)$ bytes, the method parallelises without contention: each worker keeps its own array of difference counts, its own candidate set, its own tabu list and its own random generator, and the workers share only an atomic stop flag and a mutex that serialises output. The first worker to reach zero conflicts stops the rest. The search is **incomplete**: any set it reports covers every non-zero residue, but failing to find a set of a given size is not a proof that none exists.
 
-Tables II to IV list the smallest sets found for $N = 151$ to $256$, one per $N$, with the number of elements in each column $d$; every entry was checked to cover all $N-1$ non-zero residues. The sets need 15 or 16 elements up to $N = 195$, 17 elements from $N = 196$, and 18 or 19 from $N = 219$, with $N = 220$ still holding a 17-element set. Throughout, $d$ exceeds the counting bound $d(d-1)+1 \ge N$ by one or two. $N = 183$ is the exception and is left out: there the Singer difference set supplies $d = 14$ outright.
+Tables II to IV list the smallest sets found for $N = 151$ to $256$, one per $N$, each checked to cover all $N-1$ non-zero residues. The sets need 15 or 16 elements up to $N = 195$, 17 from $N = 196$, and 18 or 19 from $N = 219$, with $N = 220$ still holding a 17-element set; throughout, $d$ is one or two above the counting bound. $N = 183$ is left out because the Singer difference set supplies $d = 14$ outright.
 
 ```{=latex}
 \begin{table*}[t]
@@ -297,15 +297,15 @@ $N$ & $d$ & Base quorum \\
 165 & 15 & 0 17 24 27 36 42 73 80 81 94 105 110 114 116 142 \\
 166 & 15 & 0 17 22 48 49 56 59 85 103 117 123 126 136 138 142 \\
 167 & 15 & 0 2 15 29 36 37 48 54 78 98 101 110 114 124 129 \\
-168 & 16 & 0 11 14 32 45 55 66 78 86 110 125 126 151 155 160 162 \\
+168 & 15 & 0 24 30 35 40 44 67 80 85 92 93 95 114 126 131 \\
 169 & 15 & 0 5 11 16 35 49 52 53 75 103 140 142 149 159 161 \\
 170 & 15 & 0 4 17 19 20 25 28 32 55 65 88 99 117 131 148 \\
-171 & 16 & 0 8 18 19 32 47 50 52 88 89 95 133 150 154 163 167 \\
+171 & 15 & 0 6 11 12 28 47 82 96 106 116 120 123 125 138 146 \\
 172 & 16 & 0 2 5 8 16 20 70 88 98 107 111 121 128 143 145 146 \\
 173 & 15 & 0 10 34 41 63 69 76 101 109 134 153 156 157 162 171 \\
 174 & 16 & 0 8 10 28 31 40 44 66 73 79 90 108 127 132 133 147 \\
 175 & 15 & 0 2 24 41 45 59 79 87 119 148 149 152 162 163 168 \\
-176 & 16 & 0 17 19 20 25 34 36 47 79 89 110 115 128 135 160 172 \\
+176 & 15 & 0 6 29 46 70 72 73 80 92 104 108 117 122 128 161 \\
 177 & 16 & 0 11 33 46 56 59 60 75 80 87 89 117 119 125 142 159 \\
 178 & 16 & 0 7 13 16 26 72 76 94 105 106 108 127 142 147 150 167 \\
 179 & 16 & 0 3 12 27 28 50 52 59 63 69 124 138 153 158 161 167 \\
@@ -418,9 +418,9 @@ $N$ & $d$ & Base quorum \\
 \end{table*}
 ```
 
-The cost rises steeply with $N$, and near the top of the range the outcome depends on the starting point rather than on the budget. Up to $N = 195$ a cold start settles an instance in minutes. Above it the search either lands on a cover or stalls one or two classes short: $N = 218$ took 81 minutes and a warm start, $N = 220$ took 24 minutes from cold, while $N = 219$ resisted two hours of cold search and seven thirty-minute warm repairs. One more element removes the difficulty---$N = 219$ falls in two seconds with $d = 18$---so at these densities the limiting factor is the search, not the existence of a cover.
+The cost rises steeply with $N$, and near the top the outcome depends on the starting point rather than on the budget. Up to $N = 195$ a cold start settles an instance in minutes; above it the search either lands on a cover or stalls one or two classes short. $N = 218$ took 81 minutes and a warm start, $N = 220$ 24 minutes from cold, while $N = 219$ resisted two hours of cold search and seven warm repairs, then fell in two seconds once allowed 18 elements.
 
-The same happens one block higher. At 18 elements $N = 242$ took 27 minutes, $N = 246$ four minutes and $N = 247$ one, yet $N = 243$ and $N = 245$ resisted every attempt, including six warm restarts from the 19-element cover with one element dropped; $N = 244$ fell only on a third such restart. Values $248$ to $256$ produced nothing at 18 elements and are listed at 19, where the difficulty is uneven again: $243$, $245$, $248$ and $250$ fall in seconds while $256$ needs 52 minutes. Dropping one element from the 19-element cover leaves $243$ and $249$ two classes uncovered, four at $245$, $248$, $251$ and $252$, five at $250$, six at $253$ to $255$ and eight at $256$, so the failures are near misses rather than empty search spaces.
+The pattern repeats one block higher. At 18 elements $N = 242$ took 27 minutes and $N = 246$ and $N = 247$ four minutes and one, yet $N = 243$ and $N = 245$ resisted six warm restarts each and $N = 244$ fell only on a third; $248$ to $256$ gave nothing and are listed at 19, where $243$, $245$, $248$ and $250$ again fall in seconds. Dropping one element from the 19-element cover leaves $243$ and $249$ two classes uncovered, four at $245$, $248$, $251$ and $252$, five at $250$, six at $253$ to $255$ and eight at $256$, so the failures are near misses rather than empty search spaces.
 
 ### Limits: $d = 14$ is impossible for $176 \le N \le 182$
 
@@ -450,7 +450,7 @@ $N$ & Relation to the bound & Certificate & Time \\
 \end{table*}
 ```
 
-In all seven cases $d = 15$ remains open, and the smallest sets known have 16 elements (Table II).
+In six of the seven cases $d = 15$ remains open, and the smallest sets known have 16 elements (Table II); at $N = 176$ a 15-element set is now known, so there the impossibility of $d = 14$ is met by the next size.
 
 ## Comparison of the Two Approaches
 
@@ -468,11 +468,10 @@ $N$ & $d$ & $\lceil\sqrt{N}\rceil$ & $d/\lceil\sqrt{N}\rceil$ \\
 \hline
 112 & 12 & 11 & 1.09 \\
 120 & 13 & 11 & 1.18 \\
-130 & 13 & 12 & 1.08 \\
-140 & 14 & 12 & 1.17 \\
 150 & 14 & 13 & 1.08 \\
 160 & 15 & 13 & 1.15 \\
 171 & 16 & 14 & 1.14 \\
+176 & 15 & 14 & 1.07 \\
 182 & 16 & 14 & 1.14 \\
 200 & 17 & 15 & 1.13 \\
 220 & 17 & 15 & 1.13 \\
@@ -555,7 +554,5 @@ Ruskey and Sawada gave the first CAT algorithm for generating fixed-density neck
 Generating fixed-density bracelets is harder. The naive adaptation lists all fixed-density prenecklaces and tests each against its reversal, but a full reversal test costs $O(n)$ time and destroys the CAT bound. Two observations make the test efficient. First, if a necklace begins with $i$ equal characters followed by a different one, only reverse rotations beginning with the same prefix need be examined. Second, the decisive comparison between the suffix after the longest equal-to-reversal prefix and its reversal can be decided incrementally, by a reverse-status flag updated as the string is extended.
 
 The fixed-density bracelet algorithm `BraceFD` merges these optimizations [@karim2014generating]. Its correctness is stated by an initialization theorem: the enumeration lists every element of $B_k(n,w)$ exactly once in lexicographic order. For its CAT analysis, the computation tree has size proportional to $|B_k(n,w)|$, because $|N_k(n,w)|$ and $|B_k(n,w)|$ differ by at most a factor of two and the fixed-density necklace algorithm is already CAT. The only potentially expensive per-call operation is the reversal test. Each unequal comparison it performs is charged to the prenecklace being tested. For the equal comparisons one exhibits an injective mapping from a comparison to a distinct generated prenecklace---an explicit bijection for binary alphabets ($k=2$) and a more involved mapping $g$ for general $k$---so that the total number of equal comparisons is proportional to the number of prenecklaces and hence to $|B_k(n,w)|$. It follows that the total comparison cost is $O(|B_k(n,w)|)$, all other work per call is constant, and `BraceFD` is CAT, using linear space.
-
-\clearpage
 
 ## Bibliography {.unnumbered}

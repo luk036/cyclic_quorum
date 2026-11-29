@@ -123,9 +123,9 @@
 | $N$ | $d$ | bound |
 |----:|----:|------:|
 | 151 | **15** | 13 |
+| 176 | **15** | 14 |
 | 182 | **16** | 14 |
 | 196 | **17** | 15 |
-| 218 | **17** | 15 |
 | 219 | **18** | 16 |
 | 241 | **18** | 16 |
 | 242 | **18** | 16 |
@@ -165,7 +165,7 @@
 
 - $N = 182$ is analytic: 91 pairs must cover 91 classes, and the parity split forces $2eo = 92$, hence $eo = 46$ with $e+o = 14$, which has no integer solution
 - For $176 \le N \le 181$ parity is silent; the exact search decides them
-- No 14-element cover exists for $176 \le N \le 182$; $d = 15$ is open
+- No 14-element cover exists for $176 \le N \le 182$; at $176$ fifteen elements now suffice, and $d = 15$ is open for $177$ to $182$
 
 ## Comparison
 

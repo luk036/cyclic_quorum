@@ -221,8 +221,8 @@ wherever the search could not close the last class. Neither `d = 15` nor
 
 For `N = 176` to `182`, `d = 14` is proved impossible: by parity counting for
 `182`, and by completed exhaustive searches (`diff_cover`, fifteen threads) for
-`176` to `181`. The next target there is `d = 15`, so the 16-element sets listed
-below are not known to be optimal.
+`176` to `181`. The next target is `d = 15`, which is now met at `176`; for
+`177` to `182` the 16-element sets listed below are not known to be optimal.
 
 ```text
 151:   0   2  14  29  66  68  74  75  85  88  98 111 116 132 136   (LS, d=15)
@@ -250,7 +250,7 @@ below are not known to be optimal.
 173:   0  10  34  41  63  69  76 101 109 134 153 156 157 162 171   (LS, d=15)
 174:   0   8  10  28  31  40  44  66  73  79  90 108 127 132 133 147   (LS, d=16)
 175:   0   2  24  41  45  59  79  87 119 148 149 152 162 163 168   (LS, d=15)
-176:   0  17  19  20  25  34  36  47  79  89 110 115 128 135 160 172   (LS, d=16)
+176:   0   6  29  46  70  72  73  80  92 104 108 117 122 128 161   (LS, d=15)
 177:   0  11  33  46  56  59  60  75  80  87  89 117 119 125 142 159   (LS, d=16)
 178:   0   7  13  16  26  72  76  94 105 106 108 127 142 147 150 167   (LS, d=16)
 179:   0   3  12  27  28  50  52  59  63  69 124 138 153 158 161 167   (LS, d=16)
