@@ -212,8 +212,8 @@ one or two of it.
 The table runs from `N = 151` to `256` without gaps, and nothing was found above
 `256`. `N = 183` is the Singer optimum of the table above (`d = 14`), so the
 local search resumes at `184`, where `d = 15` is the open target and the listed
-set uses one more element. Everything from `151` to `170` is covered with 15
-elements, `168` included. From `N = 196` the table uses 17 elements, except
+set uses one more element. Everything from `151` to `171` is covered with 15
+elements. From `N = 196` the table uses 17 elements, except
 where a 17-element set was not found and 18 are used instead: `219`, and
 everything from `221` up. From `N = 242` the sets need 18 or 19 elements, 19
 wherever the search could not close the last class. Neither `d = 15` nor
@@ -245,7 +245,7 @@ below are not known to be optimal.
 168:   0  24  30  35  40  44  67  80  85  92  93  95 114 126 131   (LS, d=15)
 169:   0   5  11  16  35  49  52  53  75 103 140 142 149 159 161   (LS, d=15)
 170:   0   4  17  19  20  25  28  32  55  65  88  99 117 131 148   (LS, d=15)
-171:   0   8  18  19  32  47  50  52  88  89  95 133 150 154 163 167   (LS, d=16)
+171:   0   6  11  12  28  47  82  96 106 116 120 123 125 138 146   (LS, d=15)
 172:   0   2   5   8  16  20  70  88  98 107 111 121 128 143 145 146   (LS, d=16)
 173:   0  10  34  41  63  69  76 101 109 134 153 156 157 162 171   (LS, d=15)
 174:   0   8  10  28  31  40  44  66  73  79  90 108 127 132 133 147   (LS, d=16)
